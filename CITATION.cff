@@ -28,3 +28,27 @@ keywords:
   - orchestration
   - identity
   - agent safety
+  - ICLR 2027
+preferred-citation:
+  type: conference-paper
+  title: "Trust the Brand, Lose Control: How Identity Hijacks LLM Agent Orchestration"
+  authors:
+    - family-names: Mao
+      given-names: Xutao
+    - family-names: Qian
+      given-names: Rui
+    - family-names: Chen
+      given-names: Linghan
+    - family-names: Gao
+      given-names: Yudong
+    - family-names: Liao
+      given-names: Junchi
+    - family-names: Cai
+      given-names: Jiulin
+    - family-names: Zhao
+      given-names: Jinman
+    - family-names: Wang
+      given-names: Cong
+  collection-title: "International Conference on Learning Representations (ICLR)"
+  year: 2027
+  url: "https://arxiv.org/abs/2609.32635"
