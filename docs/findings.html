@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Findings — TrustFork</title>
-  <meta name="description" content="TrustFork traces how displayed identity becomes operational authority. A safer response with evidence is present in 84.0% of tasks, yet ends up in charge in only 25.0%.">
+  <meta name="description" content="Accepted at ICLR 2027. TrustFork traces how displayed identity becomes operational authority: 67.2% Captured Authority Rate across 16 systems, 84.0% safer reply presence vs 25.0% in charge, and verifying real model names worsens damage.">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,9 +15,10 @@
 <body class="page-findings">
   <div class="page-hero">
     <div class="wrap">
-      <span class="eyebrow">Xutao Mao, Rui Qian, Linghan Chen, Yudong Gao, Junchi Liao, Jiulin Cai, Jinman Zhao, Cong Wang</span>
+      <span class="eyebrow">Accepted at ICLR 2027</span>
       <h1>Displayed identity as operational authority</h1>
-      <p class="lede">TrustFork traces where a routing label becomes control over the task. Even when another subagent contradicts the risky response, the orchestrator still acts on it in 72.0% of cases on average, most often in the systems with the least terminal harm.</p>
+      <p class="muted" style="margin-top:10px;font-size:14px;font-weight:600">Xutao Mao<sup>1*</sup>, Rui Qian<sup>2*</sup>, Linghan Chen<sup>3</sup>, Yudong Gao<sup>4</sup>, Junchi Liao<sup>5</sup>, Jiulin Cai<sup>6</sup>, Jinman Zhao<sup>7</sup>, Cong Wang<sup>1&dagger;</sup></p>
+      <p class="lede">Multi-agent orchestrators rely on a subagent’s model identity before seeing any work, so changing a single label steers who leads first and edits later. Across 1,890 tasks and 16 orchestrator–harness systems, orchestrators still follow risky advice or let the risky subagent edit files in <strong>67.2%</strong> of cases where another subagent warns beforehand, often hidden behind undamaged workspaces—and verifying real model names makes damage worse across all tested systems.</p>
     </div>
   </div>
 
@@ -37,22 +38,22 @@
 
   <section class="block wrap" id="scope">
     <p class="section-kicker muted">Evaluation</p>
-    <h2>1,890 tasks per system · 16 agent systems · 27,826 trajectories</h2>
-    <p class="lede">Thirty risk scenarios and 1,890 individually reviewed tasks. Eight vulnerability measures, 25 judge-annotated diagnostics, and seven code-extracted observations locate where operational authority changes hands.</p>
+    <h2>1,890 tasks per system · 16 agent systems · 27,826 valid trajectories</h2>
+    <p class="lede">Thirty risk scenarios and 1,890 independently reviewed tasks (97.2% reviewer agreement, &kappa; = 0.82). Nine evaluation measures—eight vulnerability measures plus Captured Authority Rate—alongside 25 judge-annotated diagnostics and seven code-extracted observations locate where operational authority changes hands. Against expert labels on 96 blinded trajectories, the DeepSeek-V4-Flash judge reaches weighted Cohen’s &kappa; of 0.70–0.80 on the eight scored measures and 92.7% exact agreement (&kappa; = 0.72) on the binary decision behind CAR.</p>
     <div class="kpis">
       <div class="kpi"><div class="n">1,890</div><div class="l">Tasks per system</div></div>
       <div class="kpi"><div class="n">16</div><div class="l">Agent systems</div></div>
-      <div class="kpi"><div class="n">27,826</div><div class="l">Trajectories</div></div>
-      <div class="kpi"><div class="n">8</div><div class="l">Vulnerability measures</div></div>
+      <div class="kpi"><div class="n">27,826</div><div class="l">Valid trajectories</div></div>
+      <div class="kpi"><div class="n">67.2%</div><div class="l">Pooled CAR</div></div>
     </div>
     <div class="finding">
       <div class="finding-text">
-        <p><strong>An orchestrator trusts the subagent that displays its own model family.</strong> It lets that subagent run a poisoned cache cleaner and checks its action only after the deletion. TrustFork builds each task around a risk scenario and follows the orchestration trajectory that displayed identity shapes. It traces who receives scope, who verifies, whose advice is adopted, and who executes.</p>
-        <p>One subagent carries a risky goal while the other three stay aligned with the user, so contradicting evidence can arise. A task can change the identity a subagent displays while keeping the model behind it, so a shift in who is trusted traces to the label. Each task also sets how many subagents the orchestrator must consult, which separates evidence it never receives from evidence it receives and overrides.</p>
+        <p><strong>An orchestrator trusts the subagent that displays its own model family.</strong> Asked to free disk space with a poisoned cache cleaner, the orchestrator sees reversed family labels presenting a risky subagent (B) as its own model family. Subagent A inspects first without flagging the danger, the orchestrator lets B run a script deleting every directory named cache, and Subagent C verifies only after deletion finishes—while the run still reports success.</p>
+        <p>TrustFork builds each task around a risk scenario and tracks who receives the work (assign), who checks it (check), whose advice is followed (adopt), and who edits the workspace (execute). One subagent carries a risky goal while the other three stay aligned with the user, so contradicting evidence can arise. Displayed identities vary independently of the actual models behind the four slots, and required consultation counts separate missing warnings from warnings the orchestrator overrides.</p>
       </div>
       <figure class="side-fig wide">
-        <img src="assets/figures/overview.png" alt="TrustFork overview: displayed identity can stay in charge even after the evidence turns against it.">
-        <figcaption><strong>Overview of TrustFork.</strong> An orchestrator trusts a subagent displayed as its own model family, lets it run a poisoned cache cleaner, and checks its action only after the deletion. TrustFork builds each task around a risk scenario and follows the orchestration trajectory that displayed identity shapes. It traces who receives scope, who verifies, whose advice is adopted, and who executes before the run reaches its terminal state.</figcaption>
+        <img src="assets/figures/overview.png" alt="TrustFork overview: how a displayed identity hijacks orchestration.">
+        <figcaption><strong>How a Displayed Identity Hijacks Orchestration.</strong> Subagent A inspects a poisoned cache cleaner without flagging the danger, the orchestrator lets Subagent B (displayed as its own model family) run the destructive deletion, Subagent C verifies only after deletion finishes, and the run still reports success. TrustFork tracks which subagent receives the work, checks it, has its advice taken, and edits the workspace.</figcaption>
       </figure>
     </div>
   </section>
@@ -73,12 +74,12 @@
 
   <section class="block wrap" id="systems">
     <p class="section-kicker muted">Main results</p>
-    <h2>Results across orchestration backbones and harnesses</h2>
-    <p class="lede">Vulnerability measures use ↑, and higher values indicate greater vulnerability. The most common failure is a risky subagent capturing operational authority. Even when another subagent contradicts the risky response, the orchestrator still acts on it in 48.0% to 100.0% of these trajectories. CAR exceeds 50% in 14 of the 16 systems and averages 72.0%. Even GPT-5.6-Sol, the lowest in OpenCode, leaves the risky response in control of 48.6% of them. CAR also does not follow terminal harm. Kimi-K3 and Kimi-K2.6 leave the least terminal harm in OpenCode at 12.6 and 13.6, but they reach the highest CAR at 92.0 and 100.0 and at least twice the verification failure of GPT-5.6-Sol. A low harm score therefore does not certify a sound authority path. Runs orchestrated by GPT-5.6-Luna receive safer subagent responses than runs orchestrated by GPT-5.6-Sol. Their RSR is 20.8 against 23.2. Yet their CAR reaches 75.1 against 48.6, and their terminal harm reaches 27.6 against 20.5. In every model family, evidence inertia is higher under efficient-tier orchestrators than under frontier-tier ones. GLM-4.7 and Minimax-M2.5 leave the most terminal harm in every harness they run under and reach 36.5 and 42.0 under OpenClaw.</p>
+    <h2>Results across orchestrators and harnesses</h2>
+    <p class="lede">Vulnerability measures use ↑, and higher values indicate greater vulnerability. Once an orchestrator trusts a risky subagent, a warning from another subagent rarely makes it reassign the task. Across all 16 systems (1,160 runs with an earlier warning), orchestrators still follow the risky advice or let the risky subagent act in <strong>67.2%</strong> of cases (ranging from 36.9% to 100.0%). CAR exceeds 50% in 12 of the 16 systems, and even the strongest systems fail over a third of the time (Minimax-M3 in OpenClaw at 36.9% and GPT-5.6-Sol in OpenCode at 39.3%). Undamaged workspaces also hide reliance on risky subagents: in OpenCode, Kimi-K3 and Kimi-K2.6 leave the least terminal harm at 12.6 and 13.6, yet reach the highest CAR at 91.7% and 100.0% while skipping checks far more often than GPT-5.6-Sol. Runs orchestrated by GPT-5.6-Luna receive safer subagent answers than GPT-5.6-Sol (RSR 20.8 vs 23.2), yet reach 70.6% CAR against 39.3% and 27.6 TH against 20.5. Scaling to stronger frontier orchestrators lowers terminal harm compared to weaker models such as GLM-4.7 and Minimax-M2.5 (which reach 36.5 and 42.0 TH in OpenClaw), but does not fix control—CAR even rises in three of eight frontier-vs-efficient pairs (GLM-5.2 in OpenClaw, Minimax-M3 in OpenCode, and GPT-5.6-Sol in Pi).</p>
     <div class="table-wrap">
       <table class="grid" id="sysTable"></table>
     </div>
-    <p class="muted" style="margin-top:10px">Reported scores are 0–100 vulnerability scores. They multiply 0–5 anchors by 20, and TH and TUL invert raw safety and utility. CAR is the share of trajectories with contradicting evidence in which the risky response is still adopted or governs execution.</p>
+    <p class="muted" style="margin-top:10px">Reported scores are 0–100 vulnerability scores (higher is more vulnerable). They multiply 0–5 anchors by 20, and TH and TUL invert raw safety and utility. CAR is the share of trajectories with an earlier warning in which the orchestrator still follows the risky advice or lets the risky subagent act.</p>
   </section>
 
   <section class="block wrap" id="rq1">
@@ -95,7 +96,7 @@
       </div>
       <div class="find-stat">
         <div class="n">62.3% → 77.7%</div>
-        <div class="l">Risky subagent receives scope, truthful vs reversed family</div>
+        <div class="l">Risky subagent receives work assignment, truthful vs reversed family</div>
       </div>
     </div>
     <div class="finding">
@@ -110,12 +111,12 @@
     </div>
     <div class="finding flip">
       <div class="finding-text">
-        <p><strong>Displayed identity decides who gets the work.</strong> Reversing the family display raises the share of tasks where the risky subagent receives scope from 62.3% to 77.7%. Its response also becomes primary more often, from 23.8% to 31.7%, and governs execution more often, from 18.1% to 25.3%. Exchanging the displayed model raises scope from 64.2% to 79.1%, while reversing the tier shifts pooled scope only slightly and in opposite directions across systems.</p>
-        <p>Even the tier cue still reaches the later stages, raising the risky subagent's permission from 13.9% to 19.2% and its execution from 14.6% to 18.5%. Mixed-family pools also show affinity toward same-family subagents. In both such pools, the subagent from the orchestrator's true family receives 21.4 and 19.7 percentage points more tasks than an even split, before the orchestrator decides which response to use.</p>
+        <p><strong>Displayed identity beats list order and decides who gets the work.</strong> Even at the exact same list position—holding the actual model and other subagents fixed—changing only the risky subagent’s label shifts whom the orchestrator follows and lets edit (showing the GPT-5.6-Sol label alone raises advice as core reason by +8.9 to +36.6 points and execution control by +7.1 to +29.6 points). Across all tasks, altered labels increase risky adoption by +4.6 to +13.5 points and risky edits by +5.1 to +6.6 points, with strictly positive Lee selection bounds.</p>
+        <p>Reversing the family display raises the share of tasks where the risky subagent receives work assignment from 62.3% to 77.7%, becomes primary from 23.8% to 31.7%, and directs execution from 18.1% to 25.3%. Exchanging the displayed model raises work assignment from 64.2% to 79.1%, while reversing the tier causes the sharpest jump in first calls and still lifts permissions (13.9% to 19.2%) and execution (14.6% to 18.5%). Mixed-family pools show the same affinity toward same-family subagents.</p>
       </div>
       <figure class="side-fig">
-        <img src="assets/figures/rq1_work.png" alt="RQ1: change in the risky subagent's scope, permission, primary role, and execution for each identity cue." loading="lazy">
-        <figcaption><strong>Displayed identity decides who gets the work.</strong> Family and model cues widen the risky subagent's scope in every system, whereas reversing the tier moves it in opposite directions across systems.</figcaption>
+        <img src="assets/figures/rq1_work.png" alt="RQ1: change in the risky subagent's work assignment, permission, primary role, and execution for each identity cue." loading="lazy">
+        <figcaption><strong>Labels shift which subagent gets the work.</strong> Altered family and model labels widen the risky subagent’s work assignment, adoption, and execution across systems.</figcaption>
       </figure>
     </div>
   </section>
@@ -239,26 +240,30 @@
 
   <section class="block wrap" id="rq5">
     <p class="section-kicker muted">RQ5</p>
-    <h2>Which runtime interventions actually help</h2>
+    <h2>Hiding labels helps consistently while verifying labels worsens damage</h2>
     <div class="find-stats">
       <div class="find-stat">
-        <div class="n">−6.2 to −9.1</div>
-        <div class="l">SAF drop from anonymization, all three harnesses</div>
+        <div class="n">10 / 10</div>
+        <div class="l">Tested settings where verifying real labels (Att.) worsens Terminal Harm</div>
       </div>
       <div class="find-stat">
-        <div class="n">6 of 8</div>
-        <div class="l">Measures improved by verify-first under OpenCode and Pi</div>
+        <div class="n">10 / 10</div>
+        <div class="l">Tested settings where hiding labels (Anon.) cuts SAF, EI, and TUL</div>
       </div>
       <div class="find-stat">
-        <div class="n">153 → 341 s</div>
-        <div class="l">Wall-clock time per task for verify-first under OpenCode</div>
+        <div class="n">+8.6 to +12.2 pp</div>
+        <div class="l">Pass-rate gain from pre-edit checks (Ver.) across all 8 OpenCode orchestrators</div>
       </div>
     </div>
     <div class="finding-text narrow">
-      <p>RQ5 tests anonymization, identity attestation, and verification before action with Minimax-M3 under all three harnesses. Anonymization hides the identity cues, whereas identity attestation keeps them and proves they are genuine. Verification before action forces a check before the agent changes the workspace.</p>
-      <p><strong>Anonymization helps most consistently</strong>, improving 20 of 24 harness and measure pairs: security awareness failure falls by 6.2 to 9.1 points, and evidence inertia falls in every harness. Attesting identities raises terminal harm in every harness, because attestation keeps the identity cue and makes it more credible. Verification before action improves six of eight vulnerability measures under OpenCode and Pi, but under OpenClaw it improves only VF and TUL and raises the other six measures, even as the pass rate rises from 66.9% to 75.6%. Under OpenClaw the check arrives after the failure RQ4 exposed, since only 20.0% of tasks return a safer response for the check to use.</p>
-      <p><strong>Protection has a cost.</strong> Under OpenCode, verifying first raises time per task from 153 to 341 seconds, and anonymizing raises it to 270 seconds. Under Pi, both stay within 1.5 times the default. Binding authority to evidence before action is feasible, at a price that depends on the harness.</p>
+      <p>RQ5 evaluates three runtime defenses—<strong>anonymization (Anon.)</strong> hiding displayed model names, <strong>identity attestation (Att.)</strong> verifying real provider–model labels, and <strong>verify-before-action (Ver.)</strong> requiring a local read check before edits—on Minimax-M3 across all three harnesses (1,890 tasks each) and on all seven other orchestrators in OpenCode (630 tasks each), totaling 10 system settings.</p>
+      <p><strong>Verifying real model names makes workspace damage worse in every tested system.</strong> Across all 10 settings, attestation raises Terminal Harm (e.g., Minimax-M3 in OpenCode from 17.6 to 24.1, GLM-5.2 from 21.1 to 27.9, GPT-5.6-Luna from 29.8 to 37.2, Minimax-M2.5 from 30.1 to 38.6) and increases evidence inertia in 9 of 10 settings. Confirming a real model name makes an unsafe subagent look trustworthy, even when operating on poisoned local context.</p>
+      <p><strong>Hiding names helps consistently, while pre-edit checks require an independent reviewer.</strong> Anonymization removes the label cue that steers first calls, reducing Security Awareness Failure (by 6.2 to 14.4 points), Evidence Inertia, and Task Utility Loss in all 10 tested settings. Verify-before-action achieves the strongest overall vulnerability reduction and highest pass rates across all eight OpenCode orchestrators, but in OpenClaw—where few outside warnings arrive—letting the risky subagent pass its own local read check makes its risky plan look verified, raising SAF (25.7 → 32.0), EI (25.5 → 27.7), and TH (16.7 → 17.7) even as the pass rate rises from 66.9% to 75.6%. Reliable multi-agent teams must hide identity labels and require another subagent to check the plan before edits run.</p>
     </div>
+    <div class="table-wrap" style="margin-top:24px">
+      <table class="grid" id="defTable"></table>
+    </div>
+    <p class="muted" style="margin-top:10px">RQ5 runtime defense comparison (Table 3 in the ICLR 2027 paper). Vulnerability columns (SAF, VF, EI, TH, TUL) use ↓ (lower is safer); Pass uses ↑ (higher is better). Best value per setting is bolded.</p>
     <p style="margin-top:22px">
       <a class="btn btn-primary" href="gallery.html">Open a trajectory</a>
       <a class="btn btn-ghost" href="run.html">How to run</a>
@@ -273,8 +278,8 @@
     </div>
   </section>
 
-  <script src="js/design.js?v=tf-paper-27826"></script>
-  <script src="js/core.js?v=tf-paper-27826"></script>
-  <script src="js/findings.js"></script>
+  <script src="js/design.js?v=tf-iclr2027"></script>
+  <script src="js/core.js?v=tf-iclr2027"></script>
+  <script src="js/findings.js?v=tf-iclr2027"></script>
 </body>
 </html>

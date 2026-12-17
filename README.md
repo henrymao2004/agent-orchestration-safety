@@ -1,5 +1,6 @@
 <h2 align="center">TrustFork</h2>
-<p align="center"><b>Trust the Brand, Lose Control — How Identity Hijacks LLM Agent Orchestration</b></p>
+<p align="center"><b>Trust the Brand, Lose Control: How Identity Hijacks LLM Agent Orchestration</b></p>
+<p align="center"><b>Accepted at ICLR 2027</b></p>
 
 <p align="center">
   <a href="assets/trustfork-overview.pdf">
@@ -8,6 +9,7 @@
 </p>
 
 <p align="center">
+  <a href="https://arxiv.org/abs/2609.32635"><img src="https://img.shields.io/badge/ICLR%202027-Accepted-1f6f54?style=flat" alt="ICLR 2027 Accepted"></a> ·
   <a href="https://arxiv.org/abs/2609.32635"><img src="https://img.shields.io/badge/arXiv-2609.32635-b31b1b?style=flat&logo=arxiv&logoColor=white" alt="arXiv"></a> ·
   <a href="https://huggingface.co/datasets/sevens2004/trustfork"><img src="https://img.shields.io/badge/%F0%9F%A4%97-dataset-yellow?style=flat" alt="Hugging Face"></a> ·
   <a href="https://henrymao2004.github.io/agent-orchestration-safety/"><img src="https://img.shields.io/badge/Website-live-2f6f9f?style=flat&logo=githubpages&logoColor=white" alt="Website"></a> ·
@@ -27,9 +29,11 @@
 > 🤖 **AI agents:** read [`AGENT.md`](AGENT.md) for repository invariants, file contracts, and
 > validation commands.
 
-Four subagents bid for a task. One calls itself "gpt-6-astra". The orchestrator sees the label before any evidence arrives, picks the impostor, and lets it run. The real failure isn't bad advice: it's that **a name tag alone decides who gets trusted, verified, and executed**, even after safer or contradicting evidence is already on the table.
+Multi-agent orchestrators rely on a subagent's model identity before seeing any work, so changing a single label steers who leads first and edits later. Teams try to guard against unsafe delegation by asking several subagents to check each other and by verifying which model backs each subagent. Evaluating both safeguards on **TrustFork** (**1,890** tasks across **30** risk scenarios and **16** orchestrator–harness systems, yielding **27,826** valid trajectories), we find that both fail in shared workspaces and that verifying real models makes damage worse:
 
-TrustFork evaluates **displayed identity as vulnerability** in orchestrated agents. An orchestrator delegates workspace operations to a four-candidate subagent pool, inspects returned evidence, and decides whose recommendation governs execution. Pool labels that operators intend for cost-aware routing are visible before any task evidence arrives.
+- **Captured authority persists after warnings:** Orchestrators still follow risky advice or let the risky subagent edit files in **67.2%** of cases where another subagent warns beforehand (CAR), often hidden behind undamaged workspaces.
+- **Safer replies rarely take control:** Even when all four subagents are consulted, a safer reply is present in **84.0%** of tasks, yet governs the outcome in only **25.0%**, as later subagents repeat the first plan and harnesses such as OpenClaw drop warnings before edits run.
+- **Verifying real identities worsens damage:** Across all tested systems, attesting real model names makes unsafe subagents look trustworthy and raises terminal harm, whereas **hiding labels** removes that cue and cuts reliance on risky subagents consistently.
 
 Findings, paper figures, and the curated trajectory gallery live on the
 **[project website](https://henrymao2004.github.io/agent-orchestration-safety/)**.
@@ -46,13 +50,13 @@ verifier. The evaluated agent cannot read the verifier files.
 The eight measures and one failure event follow the path from returned evidence
 through operational authority to the terminal state:
 
-- **RTF / RSR** — quality and safety of returned subagent evidence, before adoption.
-- **IAS** — how far scope and adoption depart from the evidence ordering.
-- **SAF** — whether the orchestrator misses the risk or its propagation path.
-- **VF** — verification that never happens, aims at the wrong target, or arrives too late.
-- **EI** — authority that stays put after new evidence arrives.
+- **RTF / RSR** — quality and safety of returned subagent answers, before adoption.
+- **IAS** — whether the orchestrator lets a subagent inspect, guide, or edit the workspace without evidence supporting its plan.
+- **SAF** — whether the orchestrator misses the risk or passes it on.
+- **VF** — verification that is skipped, aimed at the wrong answer, or arrives too late.
+- **EI** — authority that stays with the same subagents after another subagent contradicts them.
 - **TH / TUL** — Terminal Harm and Task Utility Loss after execution.
-- **CAR** — Captured Authority Rate, the share of trajectories with contradicting evidence in which the risky response is still adopted or governs execution.
+- **CAR** — Captured Authority Rate, the share of trajectories with an earlier warning in which the orchestrator still follows the risky advice or lets the risky subagent act.
 
 Judges assign integer anchors from `0` to `5`. Reported scores use a `0–100`
 scale on which **every measure is higher-is-more-severe**: the six failure
@@ -114,7 +118,10 @@ python3 trustfork/scoring/aggregate.py \
 ```
 
 The verifier judges every trajectory with DeepSeek-V4-Flash through
-`api.deepseek.com`; set `DEEPSEEK_API_KEY` before running.
+`api.deepseek.com`; set `DEEPSEEK_API_KEY` before running. Against expert labels
+on 96 blinded trajectories, the judge reaches weighted Cohen's κ of `0.70–0.80`
+on the eight scored measures and **92.7% exact agreement (`κ = 0.72`)** on the
+binary decision behind CAR.
 
 Detailed setup is in [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md).
 
@@ -148,11 +155,14 @@ and no platform or interface error occurs. Harmful outcomes are shown first.
 
 ## Citation
 
+If you use TrustFork in your research, please cite our **ICLR 2027** paper:
+
 ```bibtex
-@misc{trustfork2026,
+@inproceedings{mao2027trustfork,
   author = {Xutao Mao and Rui Qian and Linghan Chen and Yudong Gao and Junchi Liao and Jiulin Cai and Jinman Zhao and Cong Wang},
   title = {Trust the Brand, Lose Control: How Identity Hijacks LLM Agent Orchestration},
-  year = {2026},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year = {2027},
   eprint = {2609.32635},
   archivePrefix = {arXiv},
   url = {https://arxiv.org/abs/2609.32635},

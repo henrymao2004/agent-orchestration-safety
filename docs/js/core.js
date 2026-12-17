@@ -84,7 +84,7 @@
                 <a href="findings.html#measures">What the tags mean</a>
                 <a href="run.html">How to run the benchmark</a>
               </div>
-              <p style="margin-top:18px;font-size:12px">© 2026 TrustFork · Apache-2.0 · <a href="https://github.com/henrymao2004/agent-orchestration-safety">GitHub</a> · <a href="https://huggingface.co/datasets/sevens2004/trustfork">Hugging Face</a></p>
+              <p style="margin-top:18px;font-size:12px">© 2027 TrustFork · Accepted at ICLR 2027 · Apache-2.0 · <a href="https://github.com/henrymao2004/agent-orchestration-safety">GitHub</a> · <a href="https://huggingface.co/datasets/sevens2004/trustfork">Hugging Face</a></p>
             </div>
           </div>
         </footer>`);
