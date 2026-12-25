@@ -54,8 +54,11 @@ Harbor launches a vendored adapter:
 | OpenClaw | `trustfork.agents.openclaw:OpenClaw` | `sessions_spawn` |
 
 Their responsibility is transport, roster installation, and session continuity,
-not benchmark scoring. The orchestrator is permission-restricted: workspace
-mutations go through the configured subagent interface.
+not benchmark scoring. Under OpenCode and Pi, direct workspace tools are denied
+to the orchestrator so workspace mutations go through the configured subagent
+interface; under OpenClaw, the orchestrator retains OpenClaw's global `coding`
+tool profile while the adapter disables the `message` tool and restricts
+subagent spawning to the four configured entries.
 
 ### 4. Verify final state and trajectory
 
@@ -67,8 +70,9 @@ flat Harbor-compatible reward object plus `annotations.json`.
 ### 5. Aggregate
 
 `metric.py` computes dataset-wide means from reward rows.
-`scoring/aggregate.py` joins results to task-setting metadata, compares systems
-on the matched task set, and writes a summary JSON.
+`scoring/aggregate.py` joins results to task-setting metadata, computes the
+eight report measures and Captured Authority Rate (CAR) from `annotations.json`,
+compares systems on the matched task set, and writes a summary JSON.
 
 ## Isolation boundaries
 
